@@ -1,0 +1,453 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap");
+
+:root {
+  --forest: #12372a;
+  --green: #1f6f4a;
+  --leaf: #3aa56b;
+  --mint: #e7f3ec;
+  --maize: #e8b931;
+  --ink: #14221b;
+  --muted: #5b6b62;
+  --line: #d5e3da;
+  --bg: #f4f8f5;
+  --danger: #b3261e;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Figtree", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: "Bricolage Grotesque", "Figtree", sans-serif; margin: 0; }
+
+/* ---------- Brand ---------- */
+.brand { display: flex; align-items: center; gap: 10px; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.35rem; }
+.brand-mark {
+  width: 34px; height: 34px; display: grid; place-items: center;
+  background: var(--leaf); color: #fff; font-size: 1rem;
+  border-radius: 50% 0 50% 0; /* leaf shape */
+}
+
+/* ---------- Auth pages ---------- */
+.auth { min-height: 100vh; display: grid; grid-template-columns: 5fr 7fr; }
+
+.auth-side {
+  background:
+    repeating-linear-gradient(115deg, transparent 0 34px, rgba(255,255,255,.045) 34px 36px),
+    var(--forest);
+  color: #fff; padding: 48px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.auth-pitch h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.1; max-width: 14ch; }
+.auth-pitch ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+.auth-pitch li { display: flex; gap: 12px; align-items: flex-start; color: #cfe5d8; }
+.auth-pitch li::before {
+  content: ""; flex: none; width: 10px; height: 10px; margin-top: 8px;
+  background: var(--maize); border-radius: 50% 0 50% 0;
+}
+.auth-foot { color: #8fb5a1; font-size: .9rem; }
+
+.auth-main { display: grid; place-items: center; padding: 40px 24px; }
+.auth-card { width: 100%; max-width: 480px; }
+.auth-card h1 { font-size: 2rem; color: var(--forest); }
+.auth-card .sub { color: var(--muted); margin: 6px 0 28px; }
+
+/* ---------- Forms ---------- */
+.field { margin-bottom: 16px; }
+.field label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
+.field input {
+  width: 100%; padding: 12px 14px; font: inherit; color: var(--ink);
+  background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius);
+  transition: border-color .15s, box-shadow .15s;
+}
+.field input::placeholder { color: #9aaba1; }
+.field input:focus { outline: none; border-color: var(--leaf); box-shadow: 0 0 0 4px rgba(58,165,107,.18); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.error { color: var(--danger); font-size: .85rem; margin: 6px 0 0; }
+.alert { padding: 12px 14px; border-radius: var(--radius); margin-bottom: 18px; font-size: .95rem; }
+.alert-error { background: #fdecea; color: var(--danger); }
+.alert-success { background: var(--mint); color: var(--green); font-weight: 500; }
+.note { font-size: .85rem; color: var(--muted); margin: 4px 0 18px; }
+
+.btn {
+  width: 100%; padding: 13px 18px; font: inherit; font-weight: 600; cursor: pointer;
+  color: #fff; background: var(--green); border: 0; border-radius: var(--radius);
+  transition: background .15s, transform .1s;
+}
+.btn:hover { background: var(--forest); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.btn-ghost { width: auto; padding: 9px 16px; background: transparent; color: var(--green); border: 1.5px solid var(--line); }
+.btn-ghost:hover { background: var(--mint); }
+
+.switch { margin-top: 22px; color: var(--muted); text-align: center; }
+.switch a { color: var(--green); font-weight: 600; text-decoration: none; }
+.switch a:hover { text-decoration: underline; }
+
+/* ---------- Dashboard ---------- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 32px; background: var(--forest); color: #fff;
+}
+.page { max-width: 1000px; margin: 0 auto; padding: 40px 24px; }
+.page h1 { font-size: 2.2rem; color: var(--forest); }
+.page .sub { color: var(--muted); margin: 6px 0 32px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.card .label { color: var(--muted); font-size: .85rem; font-weight: 500; }
+.card .value { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.35rem; font-weight: 700; margin-top: 4px; color: var(--forest); }
+
+.badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .9rem; font-weight: 600; }
+.badge-ok { background: var(--mint); color: var(--green); }
+.badge-wait { background: #fbf1cf; color: #7a5a00; }
+
+.actions { margin-top: 36px; }
+.actions h2 { font-size: 1.3rem; margin-bottom: 14px; }
+.action {
+  background: var(--mint); border: 1.5px dashed var(--leaf); border-radius: 16px; padding: 22px;
+}
+.action h3 { color: var(--forest); font-size: 1.1rem; }
+.action p { color: var(--muted); margin: 4px 0 0; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-side { padding: 28px 24px; gap: 20px; }
+  .auth-pitch ul, .auth-foot { display: none; }
+  .auth-pitch h2 { font-size: 1.5rem; max-width: none; }
+  .row { grid-template-columns: 1fr; gap: 0; }
+  .topbar { padding: 14px 18px; }
+}
+
+/* ---------- Navbar ---------- */
+.nav { display: flex; align-items: center; gap: 22px; }
+.nav a { color: #cfe5d8; text-decoration: none; font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { color: #fff; }
+/* NavLink adds the "active" class on the page you're currently on */
+.nav a.active { color: #fff; border-bottom-color: var(--maize); }
+
+/* ---------- Browse filters ---------- */
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+.filters input, .filters select {
+  padding: 11px 14px; font: inherit; color: var(--ink); background: #fff;
+  border: 1.5px solid var(--line); border-radius: var(--radius);
+}
+.filters input:focus, .filters select:focus {
+  outline: none; border-color: var(--leaf); box-shadow: 0 0 0 4px rgba(58,165,107,.18);
+}
+
+/* ---------- Tool cards ---------- */
+/* Same responsive-grid trick as the dashboard cards, with wider minimum cards */
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.tool { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.tool-photo { width: 100%; height: 160px; object-fit: cover; display: block; } /* cover = crop, don't stretch */
+.tool-photo-empty {
+  display: grid; place-items: center; background: var(--mint); color: var(--leaf);
+  font-family: "Bricolage Grotesque", sans-serif; font-size: 3rem; font-weight: 800;
+}
+.tool-body { padding: 16px 18px 20px; }
+.tool-body h3 { font-size: 1.15rem; margin: 10px 0 2px; color: var(--forest); }
+.tool-meta { color: var(--muted); font-size: .88rem; margin: 2px 0; }
+.tool-price { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--green); margin: 10px 0 2px; }
+.tool-price span { font-size: .85rem; font-weight: 500; color: var(--muted); }
+.tool-owner { font-size: .85rem; color: var(--muted); margin: 12px 0 0; }
+.verified { color: var(--green); font-weight: 600; }
+.badge-sale { background: #fbf1cf; color: #7a5a00; } /* yellow badge for sale, green for rent */
+
+@media (max-width: 860px) {
+  .filters { grid-template-columns: 1fr 1fr; }
+  .nav { gap: 12px; font-size: .9rem; }
+}
+
+/* ---------- Select, textarea and photo preview (the tool form) ---------- */
+/* Selects and textareas get the same look as the text inputs */
+.field select, .field textarea {
+  width: 100%; padding: 12px 14px; font: inherit; color: var(--ink);
+  background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius);
+  transition: border-color .15s, box-shadow .15s;
+}
+.field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--leaf); box-shadow: 0 0 0 4px rgba(58,165,107,.18);
+}
+.field textarea { resize: vertical; }   /* users can drag it taller, not wider */
+/* The chosen photo, shown above the button; object-fit: cover crops instead of stretching */
+.preview { display: block; margin-top: 12px; width: 100%; max-width: 280px; height: 180px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+
+/* ---------- Dashboard action boxes ---------- */
+/* Two boxes side by side; they stack on narrow screens, like the cards above */
+.action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+/* The boxes are now links, so remove the underline and keep the text colour */
+.action-link { text-decoration: none; color: inherit; transition: background .15s, border-color .15s; }
+/* On hover the dashed border turns solid and the box darkens slightly,
+   which tells people the whole box is clickable */
+.action-link:hover { background: #d9ecdf; border-style: solid; }
+
+/* ---------- Public pages (home, about, contact) ---------- */
+
+/* Header: logo on the left, links in the middle, buttons on the right */
+.pub-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding: 16px 32px; background: var(--forest); color: #fff;
+}
+.pub-head .brand { color: #fff; text-decoration: none; }
+.pub-nav { display: flex; align-items: center; gap: 22px; }
+.pub-nav a { color: #cfe5d8; text-decoration: none; font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; }
+.pub-nav a:hover { color: #fff; }
+/* NavLink adds "active" on the current page: show it with a yellow underline */
+.pub-nav a.active { color: #fff; border-bottom-color: var(--maize); }
+.pub-actions { display: flex; gap: 10px; }
+
+/* Buttons that are links: .btn is full width by default, so these shrink to fit their text.
+   They are <a> tags, so the underline has to be removed. */
+.btn-auto { width: auto; display: inline-block; text-decoration: none; text-align: center; }
+/* White button for use on the dark green background */
+.btn-light { background: #fff; color: var(--forest); }
+.btn-light:hover { background: var(--mint); }
+/* See-through button with a pale border, for the second choice */
+.btn-outline-light { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.4); }
+.btn-outline-light:hover { background: rgba(255,255,255,.1); }
+
+/* Hero: same faint "ploughed rows" stripes as the login side panel */
+.hero {
+  background:
+    repeating-linear-gradient(115deg, transparent 0 34px, rgba(255,255,255,.045) 34px 36px),
+    var(--forest);
+  color: #fff; padding: 88px 24px 96px;
+}
+.hero-inner { max-width: 1000px; margin: 0 auto; }
+/* clamp(min, preferred, max) lets the heading grow with the screen but stay within limits */
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.05; max-width: 16ch; }
+.hero p { color: #cfe5d8; font-size: 1.15rem; max-width: 52ch; margin: 18px 0 32px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Content sections: a centred column with generous space above and below */
+.section { max-width: 1000px; margin: 0 auto; padding: 64px 24px; }
+.section h2 { font-size: 1.9rem; color: var(--forest); margin-bottom: 8px; }
+.section .lead { color: var(--muted); margin: 0 0 32px; max-width: 60ch; }
+
+/* How-it-works steps: responsive grid, as many columns as fit */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.step { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.step-n {
+  width: 36px; height: 36px; display: grid; place-items: center; margin-bottom: 14px;
+  background: var(--mint); color: var(--green); font-weight: 700;
+  font-family: "Bricolage Grotesque", sans-serif;
+  border-radius: 50% 0 50% 0;   /* the leaf shape again */
+}
+.step h3 { color: var(--forest); font-size: 1.15rem; }
+.step p { color: var(--muted); margin: 6px 0 0; }
+
+/* Category tiles */
+.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.cat { display: flex; align-items: center; gap: 14px; background: var(--mint); border-radius: 16px; padding: 22px; font-weight: 600; color: var(--forest); }
+.cat-mark {
+  width: 44px; height: 44px; display: grid; place-items: center; flex: none;
+  background: var(--leaf); color: #fff; border-radius: 50% 0 50% 0;
+  font-family: "Bricolage Grotesque", sans-serif; font-size: 1.2rem; font-weight: 800;
+}
+
+/* Owners band: full-width pale green strip with text on the left and a button on the right */
+.band { background: var(--mint); }
+.band-inner {
+  max-width: 1000px; margin: 0 auto; padding: 56px 24px;
+  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.band h2 { font-size: 1.7rem; color: var(--forest); }
+
+/* About page text: keep lines short enough to read comfortably */
+.prose p { max-width: 62ch; }
+.prose h2 { margin-top: 32px; }
+
+/* Contact page: details left, form right */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.info h3 { color: var(--forest); margin-bottom: 10px; }
+.info p { margin: 6px 0; color: var(--muted); }
+.info a { color: var(--green); font-weight: 600; }
+
+/* Footer */
+.pub-foot { background: var(--forest); color: #8fb5a1; padding: 36px 32px; }
+.pub-foot-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.pub-foot p { margin: 8px 0 0; }
+.pub-foot a { color: #cfe5d8; text-decoration: none; margin-right: 18px; }
+.pub-foot a:hover { text-decoration: underline; }
+
+/* Phones: header wraps onto two lines, the links drop below, the contact columns stack */
+@media (max-width: 860px) {
+  .pub-head { flex-wrap: wrap; padding: 14px 18px; }
+  .pub-nav { order: 3; width: 100%; gap: 16px; }   /* order: 3 moves it after the buttons */
+  .hero { padding: 56px 20px 64px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* ---------- Subscription plans ---------- */
+/* Warning banner (amber), next to the existing red and green ones */
+.alert-warn { background: #fbf1cf; color: #7a5a00; }
+.alert-warn a { color: #7a5a00; }
+
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 24px; }
+.plan { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.plan h3 { color: var(--forest); font-size: 1.2rem; }
+.plan-price { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--green); margin: 8px 0 4px; }
+.plan .btn { margin-top: 16px; }
+/* The "/ 10" after the listings count: smaller and quieter */
+.of { font-size: .9rem; font-weight: 500; color: var(--muted); }
+
+/* The whole card is now a link. Remove the underline, keep the normal text colour,
+   and make it fill its grid cell like a block. */
+.tool-link { text-decoration: none; color: inherit; display: block; }
+
+/* Animate changes smoothly over .15 seconds. */
+.tool-link .tool { transition: border-color .15s, transform .15s; }
+
+/* On hover: green border and lift the card 2px up, so people see it is clickable. */
+.tool-link:hover .tool { border-color: var(--leaf); transform: translateY(-2px); }
+
+/* Two-column layout for the tool page: photo | text. gap = space between columns.
+   align-items: start stops the shorter column stretching to match the taller one. */
+.detail { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+
+/* The big photo. object-fit: cover crops to fill the box instead of stretching it.
+   display: block removes a small gap browsers leave under images. */
+.detail-photo { width: 100%; height: 360px; object-fit: cover; border-radius: 16px; display: block; border: 1px solid var(--line); }
+
+/* When there is no photo, the green letter block gets a bigger letter. */
+.detail-photo.tool-photo-empty { font-size: 6rem; }
+
+/* The white panel that holds the contact area. */
+.contact-box { margin-top: 24px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.contact-box h3 { color: var(--forest); }        /* heading in dark green */
+.contact-box p { margin: 8px 0; }                /* even spacing between lines */
+.contact-box a { color: var(--green); font-weight: 600; }   /* email and phone links in green, bold */
+
+/* On screens narrower than 860px (phones): one column, and a shorter photo. */
+@media (max-width: 860px) {
+  .detail { grid-template-columns: 1fr; gap: 20px; }
+  .detail-photo { height: 240px; }
+}
+
+/* ---------- Profile page ---------- */
+/* Stack the panels with space between them */
+.settings { display: grid; gap: 24px; }
+
+/* A white rounded box that holds one group of settings */
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.panel h2 { font-size: 1.2rem; color: var(--forest); margin-bottom: 16px; }
+
+/* "key  value" rows: label on the left, value on the right, a thin line between rows */
+.kv { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.kv:last-child { border-bottom: 0; }   /* no line under the last row */
+.kv span:first-child { color: var(--muted); }
+
+/* Tabs: a row of buttons with a line underneath; the open one gets a green underline */
+.tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.tab {
+  background: none; border: 0; border-bottom: 3px solid transparent;
+  padding: 10px 16px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer;
+}
+.tab:hover { color: var(--forest); }
+.tab.active { color: var(--green); border-bottom-color: var(--green); }
+
+/* ---------- My listings ---------- */
+/* Title on the left, button on the right; wraps onto two lines on a narrow screen */
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+
+/* The list of rows, with space between them */
+.rows { display: grid; gap: 14px; }
+
+/* One listing: [photo] [info ........] [buttons]. The middle column takes all spare width (1fr). */
+.listing { display: grid; grid-template-columns: 88px 1fr auto; gap: 18px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.thumb { width: 88px; height: 88px; border-radius: 12px; object-fit: cover; display: grid; place-items: center; }   /* object-fit: cover crops instead of stretching */
+.thumb.tool-photo-empty { font-size: 2rem; }       /* a smaller letter than the big cards use */
+.listing h3 { font-size: 1.1rem; color: var(--forest); }
+.listing h3 a { color: inherit; text-decoration: none; }
+.listing h3 a:hover { text-decoration: underline; }
+.badges { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+/* Grey badge for a hidden listing, next to the green and yellow ones */
+.badge-off { background: #eceeed; color: var(--muted); }
+
+/* The button column: stacked, equal width */
+.actions-col { display: grid; gap: 8px; min-width: 120px; }
+
+/* Smaller buttons. width: auto overrides .btn's 100%; display and text-align let links look like buttons. */
+.btn-sm { width: auto; padding: 8px 14px; font-size: .9rem; display: inline-block; text-align: center; text-decoration: none; }
+/* Solid red button for the final "Yes, delete" */
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #8f1d17; }
+/* The first "Delete" button is only red TEXT, so it doesn't shout until clicked */
+.btn-danger-text { color: var(--danger); }
+.btn-danger-text:hover { background: #fdecea; }
+
+/* Phones: photo and info side by side, buttons drop to their own row underneath */
+@media (max-width: 860px) {
+  .listing { grid-template-columns: 72px 1fr; }
+  .thumb { width: 72px; height: 72px; }
+  .actions-col { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }   /* span both columns, three buttons across */
+}
+
+/* ---------- Navbar (more links, so let it wrap) ---------- */
+.topbar { flex-wrap: wrap; gap: 12px; }
+.nav { flex-wrap: wrap; gap: 18px; font-size: .93rem; }
+/* The yellow number next to "Cart" */
+.count { margin-left: 6px; padding: 1px 7px; background: var(--maize); color: var(--forest); border-radius: 999px; font-size: .75rem; font-weight: 700; }
+
+/* ---------- Browse: second filter row ---------- */
+.filters-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: -12px 0 28px; }
+.filters-row input, .filters-row select {
+  padding: 11px 14px; font: inherit; color: var(--ink); background: #fff;
+  border: 1.5px solid var(--line); border-radius: var(--radius);
+}
+.filters-row input:focus, .filters-row select:focus { outline: none; border-color: var(--leaf); box-shadow: 0 0 0 4px rgba(58,165,107,.18); }
+
+/* ---------- Heart button on a tool card ---------- */
+.tool-media { position: relative; }   /* lets the heart be placed relative to the photo's corner */
+.heart {
+  position: absolute; top: 10px; right: 10px; width: 38px; height: 38px;
+  display: grid; place-items: center; font-size: 1.3rem; line-height: 1; cursor: pointer;
+  background: rgba(255,255,255,.92); border: 0; border-radius: 50%; color: var(--muted);
+  transition: transform .1s, color .15s;
+}
+.heart:hover { transform: scale(1.1); color: var(--danger); }
+.heart.on { color: var(--danger); }   /* a saved tool: red heart */
+
+/* ---------- Tool page: buy buttons ---------- */
+.buy-row { display: flex; gap: 10px; margin: 18px 0 4px; flex-wrap: wrap; }
+.btn.saved { color: var(--danger); border-color: var(--danger); }
+
+/* ---------- Cart ---------- */
+/* Lines on the left (wider), summary on the right */
+.cart-layout { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
+.cart-line { grid-template-columns: 88px 1fr auto; }
+/* The "- 3 days +" control */
+.stepper { display: inline-flex; align-items: center; gap: 12px; margin-top: 10px; border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 6px; }
+.stepper button { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--mint); color: var(--green); font-size: 1.1rem; cursor: pointer; }
+.stepper button:disabled { opacity: .4; cursor: not-allowed; }
+/* The order summary box stays in view while scrolling a long cart */
+.summary { position: sticky; top: 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.summary h2 { font-size: 1.2rem; color: var(--forest); margin-bottom: 12px; }
+.summary .btn { margin-top: 14px; }
+.summary input[type="date"] { width: 100%; padding: 11px 14px; font: inherit; border: 1.5px solid var(--line); border-radius: var(--radius); }
+
+/* ---------- Orders ---------- */
+.order { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.order-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.order .kv { padding: 8px 0; }
+.other { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.other p { margin: 4px 0; }
+.order-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.badge-done { background: var(--forest); color: #fff; }   /* a completed order: dark green */
+
+/* ---------- Phones ---------- */
+@media (max-width: 860px) {
+  .filters-row { grid-template-columns: 1fr; margin-top: -16px; }
+  .cart-layout { grid-template-columns: 1fr; }   /* summary drops below the lines */
+  .summary { position: static; }
+  .cart-line { grid-template-columns: 72px 1fr; }
+}
